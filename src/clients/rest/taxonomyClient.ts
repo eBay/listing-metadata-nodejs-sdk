@@ -48,12 +48,12 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       fetchItemAspects({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -63,12 +63,12 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getDefaultCategoryTreeId({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -79,12 +79,12 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCategoryTree({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
       })
     );
   }
@@ -96,13 +96,13 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCategorySubtree({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
       })
     );
   }
@@ -113,13 +113,13 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCategorySuggestions({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -130,13 +130,13 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getItemAspectsForCategory({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -147,13 +147,13 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCompatibilityProperties({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -164,13 +164,13 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCompatibilityPropertyValues({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -180,12 +180,12 @@ export class TaxonomyClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getExpiredCategories({
         client: this.client,
         throwOnError: true,
         path: { category_tree_id: categoryTreeId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }

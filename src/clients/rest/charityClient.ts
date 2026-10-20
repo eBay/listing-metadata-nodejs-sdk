@@ -35,12 +35,12 @@ export class CharityClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCharityOrg({
         client: this.client,
         throwOnError: true,
         path: { charity_org_id: charityOrgId },
-        headers: { ...this.headers(requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -51,12 +51,12 @@ export class CharityClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCharityOrgs({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }

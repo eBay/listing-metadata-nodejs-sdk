@@ -88,13 +88,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAutomotivePartsCompatibilityPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }) },
       })
     );
   }
@@ -106,13 +106,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCategoryPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -124,13 +124,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getClassifiedAdPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -141,12 +141,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCurrencies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -159,13 +159,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getExtendedProducerResponsibilityPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -176,12 +176,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getHazardousMaterialsLabels({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -194,13 +194,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getItemConditionPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -213,13 +213,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getListingStructurePolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -231,13 +231,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getListingTypePolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -247,12 +247,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getMinimumListingPricePolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -264,13 +264,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getMotorsListingPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -283,13 +283,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getNegotiatedPricePolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -299,12 +299,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getProductSafetyLabels({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -316,13 +316,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getRegulatoryPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -335,13 +335,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReturnPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptEncoding === undefined ? {} : { "Accept-Encoding": acceptEncoding }), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -353,13 +353,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -371,13 +371,13 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getSiteVisibilityPolicies({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
         query,
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -388,12 +388,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCompatibilitiesBySpecification({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -404,12 +404,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCompatibilityPropertyNames({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -420,12 +420,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCompatibilityPropertyValues({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -436,12 +436,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getMultiCompatibilityPropertyValues({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -452,12 +452,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getProductCompatibilities({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
@@ -468,12 +468,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getExcludeShippingLocations({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -484,12 +484,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getHandlingTimes({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -500,12 +500,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingCarriers({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -516,12 +516,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingLocations({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -532,12 +532,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getShippingServices({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId },
-        headers: { ...this.headers(requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
@@ -547,12 +547,12 @@ export class MetadataClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getSalesTaxJurisdictions({
         client: this.client,
         throwOnError: true,
         path: { countryCode },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }

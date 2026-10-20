@@ -13,6 +13,6 @@
 // limitations under the License.
 
 export type { ListingMetadataConfiguration } from "./listingMetadataConfiguration.js";
-export { TokenContext } from "./tokenContext.js";
+export { DEFAULT_ALLOWED_HOSTS } from "./allowedHosts.js";
 export { RequestOptions } from "./requestOptions.js";
 export { KiotaAuthProvider } from "./kiotaAuthProvider.js";
