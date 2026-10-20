@@ -14,7 +14,7 @@
 
 export { ListingMetadataClient } from "./listingMetadataClient.js";
 export type { ListingMetadataConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   CatalogClient,
