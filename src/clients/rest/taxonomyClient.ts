@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingMetadataConfiguration } from "../../configuration/listingMetadataConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/taxonomy/client/index.js";
+import {
   fetchItemAspects,
   getDefaultCategoryTreeId,
   getCategoryTree,
@@ -38,9 +43,10 @@ import {
 } from "../../generated/taxonomy/index.js";
 
 /** Typed taxonomy REST wrapper. One method per operationId over the generated hey-api client. */
-export class TaxonomyClient extends GeneratedRestClient {
+export class TaxonomyClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingMetadataConfiguration, auth: KiotaAuthProvider) {
-    super(config.taxonomyBaseUrl ?? "https://api.ebay.com/commerce/taxonomy/v1", auth, config);
+    const baseUrl = config.taxonomyBaseUrl ?? "https://api.ebay.com/commerce/taxonomy/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async fetchItemAspects(

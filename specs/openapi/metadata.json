@@ -972,6 +972,7 @@
         "parameters": [
           {
             "name": "marketplace_id",
+            "in": "path",
            "description": "This path parameter specifies the eBay marketplace for which policy information is retrieved.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for a list of supported eBay marketplace ID values.",
             "required": true,
             "schema": {

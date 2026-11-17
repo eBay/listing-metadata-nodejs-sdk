@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingMetadataConfiguration } from "../../configuration/listingMetadataConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/catalog/client/index.js";
+import {
   getProduct,
   search,
   type GetProductData,
@@ -24,9 +29,10 @@ import {
 } from "../../generated/catalog/index.js";
 
 /** Typed catalog REST wrapper. One method per operationId over the generated hey-api client. */
-export class CatalogClient extends GeneratedRestClient {
+export class CatalogClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingMetadataConfiguration, auth: KiotaAuthProvider) {
-    super(config.catalogBaseUrl ?? "https://api.ebay.com/commerce/catalog/v1_beta", auth, config);
+    const baseUrl = config.catalogBaseUrl ?? "https://api.ebay.com/commerce/catalog/v1_beta";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getProduct(

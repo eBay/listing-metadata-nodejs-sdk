@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingMetadataConfiguration } from "../../configuration/listingMetadataConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/metadata/client/index.js";
+import {
   getAutomotivePartsCompatibilityPolicies,
   getCategoryPolicies,
   getClassifiedAdPolicies,
@@ -76,9 +81,10 @@ import {
 } from "../../generated/metadata/index.js";
 
 /** Typed metadata REST wrapper. One method per operationId over the generated hey-api client. */
-export class MetadataClient extends GeneratedRestClient {
+export class MetadataClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingMetadataConfiguration, auth: KiotaAuthProvider) {
-    super(config.metadataBaseUrl ?? "https://api.ebay.com/sell/metadata/v1", auth, config);
+    const baseUrl = config.metadataBaseUrl ?? "https://api.ebay.com/sell/metadata/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getAutomotivePartsCompatibilityPolicies(
