@@ -46,7 +46,6 @@ export class CatalogClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getProduct({
         client: this.client,
-        throwOnError: true,
         path: { epid },
         headers: { ...this.headers(accessToken, requestOptions), ...(xEbayCMarketplaceId === undefined ? {} : { "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId }) },
       })
@@ -62,7 +61,6 @@ export class CatalogClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       search({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), ...(xEbayCMarketplaceId === undefined ? {} : { "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId }) },
       })
