@@ -122,7 +122,7 @@ export type CountryCodeEnum = 'AD' | 'AE' | 'AF' | 'AG' | 'AI' | 'AL' | 'AM' | '
  */
 export type Error = {
     /**
-     * Identifies the type of erro.
+     * Identifies the type of error.
      */
     category?: string;
     /**
@@ -150,7 +150,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
